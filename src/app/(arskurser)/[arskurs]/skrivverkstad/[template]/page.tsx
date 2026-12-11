@@ -7,6 +7,8 @@ import { AGE_GROUPS } from "@/lib/skolverket/constants";
 import { SkrivverkstadOvningar } from "@/components/skrivverkstad-ovningar";
 import type { AgeGroup } from "@/lib/supabase/types";
 import { type ReactNode } from "react";
+import { KlickbarModelltext } from "@/components/skrivverkstad/klickbar-modelltext";
+import { hamtaModelltext } from "@/lib/skrivverkstad/modelltexter";
 
 /* ------------------------------------------------------------------ */
 /*  Helper components                                                  */
@@ -1275,6 +1277,7 @@ export default async function WritingTemplatePage({ params }: Props) {
   }
 
   const Content = t.content;
+  const modelltext = hamtaModelltext(template, arskurs);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
@@ -1307,6 +1310,8 @@ export default async function WritingTemplatePage({ params }: Props) {
       </div>
 
       <Content />
+
+      {modelltext && <KlickbarModelltext modelltext={modelltext} />}
 
       {/* Interactive writing exercises */}
       <div className="mt-12 border-t border-neutral-200 pt-10 dark:border-neutral-800">

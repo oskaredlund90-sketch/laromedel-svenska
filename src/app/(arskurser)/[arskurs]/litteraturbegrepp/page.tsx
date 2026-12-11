@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LitteraturbegreppInfografik } from "@/components/infografik/litteratur-retorik";
 import { notFound } from "next/navigation";
-import { BookOpen, Lightbulb, BookText } from "lucide-react";
+import { BookOpen, Lightbulb, BookText, ListOrdered, ArrowRight } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Metadata } from "next";
@@ -312,6 +312,22 @@ export default async function LitteraturbegreppPage({ params }: Props) {
 
       {/* Quick nav */}
       <LitteraturbegreppInfografik stadie={level} />
+
+      <Link
+        href={`/${arskurs}/litteraturbegrepp/novellanalys`}
+        className="group mb-10 flex items-center gap-4 rounded-xl border border-neutral-200 p-5 transition-all hover:border-neutral-400 hover:shadow-md dark:border-neutral-800 dark:hover:border-neutral-600"
+      >
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-800">
+          <ListOrdered className="h-6 w-6 text-neutral-700 dark:text-neutral-300" />
+        </div>
+        <div className="flex-1">
+          <p className="font-semibold text-neutral-900 dark:text-white">Novellanalys steg för steg</p>
+          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+            Använd begreppen på en novell: vändpunkt, miljö, gestaltning, berättare, symboler och tema.
+          </p>
+        </div>
+        <ArrowRight className="h-5 w-5 text-neutral-400 transition-transform group-hover:translate-x-1" />
+      </Link>
 
       <Section title="Begrepp">
         <div className="mb-8 flex flex-wrap gap-2">

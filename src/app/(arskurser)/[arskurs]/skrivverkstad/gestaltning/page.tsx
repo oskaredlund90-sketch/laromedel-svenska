@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { AGE_GROUPS } from "@/lib/skolverket/constants";
 import type { Metadata } from "next";
 import { GestaltningClient } from "./gestaltning-client";
+import { VisaInteBerattaClient } from "./visa-inte-beratta-client";
 import type { AgeGroup } from "@/lib/supabase/types";
 
 const VALID = new Set<string>(AGE_GROUPS.map((g) => g.slug));
@@ -40,6 +41,7 @@ export default async function GestaltningPage({ params }: Props) {
         </p>
       </div>
       <GestaltningClient ageGroup={arskurs as AgeGroup} />
+      {arskurs !== "lagstadiet" && <VisaInteBerattaClient />}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SkrivverkstadInfografik } from "@/components/infografik/skriva-lasa";
 import type { AgeGroup } from "@/lib/supabase/types";
-import { PenLine, Type, Palette, Pilcrow, ArrowLeftRight, MessageSquareQuote } from "lucide-react";
+import { PenLine, Type, Palette, Pilcrow, ArrowLeftRight, MessageSquareQuote, Dices, SearchCheck } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AGE_GROUPS } from "@/lib/skolverket/constants";
@@ -157,6 +157,36 @@ export default async function SkrivverkstadArskursPage({ params }: Props) {
           Träna praktiska skrivfärdigheter med dessa interaktiva övningar.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
+          {arskurs !== "lagstadiet" && (
+            <>
+          <Link href={`/${arskurs}/skrivverkstad/novellgenerator`}>
+            <Card className="group h-full transition-all hover:border-neutral-400 hover:shadow-md dark:hover:border-neutral-600">
+              <CardHeader>
+                <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-100 group-hover:bg-neutral-200 dark:bg-neutral-800 dark:group-hover:bg-neutral-700">
+                  <Dices className="h-5 w-5 text-neutral-700 dark:text-neutral-300" />
+                </div>
+                <CardTitle className="text-base">Novellgenerator</CardTitle>
+                <CardDescription>
+                  Slumpa fram miljö, huvudperson, problem och vändpunkt och skriv en egen novell
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+          <Link href={`/${arskurs}/skrivverkstad/felsokarladan`}>
+            <Card className="group h-full transition-all hover:border-neutral-400 hover:shadow-md dark:hover:border-neutral-600">
+              <CardHeader>
+                <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-100 group-hover:bg-neutral-200 dark:bg-neutral-800 dark:group-hover:bg-neutral-700">
+                  <SearchCheck className="h-5 w-5 text-neutral-700 dark:text-neutral-300" />
+                </div>
+                <CardTitle className="text-base">Felsökarlådan</CardTitle>
+                <CardDescription>
+                  Hitta och rätta fel som särskrivning, de och dem och kommatering – mot klockan
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+            </>
+          )}
           <Link href={`/${arskurs}/skrivverkstad/skiljetecken`}>
             <Card className="group h-full transition-all hover:border-neutral-400 hover:shadow-md dark:hover:border-neutral-600">
               <CardHeader>
@@ -176,9 +206,9 @@ export default async function SkrivverkstadArskursPage({ params }: Props) {
                 <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-100 group-hover:bg-neutral-200 dark:bg-neutral-800 dark:group-hover:bg-neutral-700">
                   <Palette className="h-5 w-5 text-neutral-700 dark:text-neutral-300" />
                 </div>
-                <CardTitle className="text-base">Gestaltning &ndash; lägg till beskrivningar</CardTitle>
+                <CardTitle className="text-base">Gestaltning &ndash; beskriv och visa</CardTitle>
                 <CardDescription>
-                  Fyll i egna adjektiv, beskrivningar och gestaltningar i texter
+                  Fyll i egna beskrivningar och träna på att visa i stället för att berätta
                 </CardDescription>
               </CardHeader>
             </Card>
